@@ -1,0 +1,243 @@
+/* ==========================================================================
+   DIGI MODE — Core Stylesheet
+   Themes: "Porcelain & Jade" (Default Light) & "Midnight & Brass" (Dark)
+   Typography: Schibsted Grotesk (Headings) & Inter Tight (Body)
+   Layout: 12-Column Max-Width 1280px Grid
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties & Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Default Theme: Porcelain & Jade */
+  --bg: #FBFBF9;
+  --surface: #FFFFFF;
+  --surface-raised: #F4F4F0;
+  --surface-subtle: #EFEFEA;
+  --ink: #101315;
+  --ink-secondary: #31373D;
+  --muted: #5A6169;
+  --line: #E4E4DF;
+  --line-strong: #CDCDBF;
+  --accent: #14524A;        /* Deep Jade */
+  --accent-hover: #0E3D37;
+  --accent-subtle: #E8F1EE;
+  --accent-2: #B08D57;      /* Brushed Brass */
+  --accent-2-hover: #967645;
+  --accent-2-subtle: #F7F3EB;
+  
+  --danger: #B42318;
+  --success: #027A48;
+
+  /* Typography */
+  --font-heading: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shadows (Subtle & Layered) */
+  --shadow-subtle: 0 1px 2px rgba(16, 19, 21, 0.04), 0 1px 3px rgba(16, 19, 21, 0.02);
+  --shadow-card: 0 2px 4px rgba(16, 19, 21, 0.03), 0 8px 16px rgba(16, 19, 21, 0.04);
+  --shadow-elevated: 0 4px 12px rgba(16, 19, 21, 0.05), 0 16px 32px rgba(16, 19, 21, 0.06);
+  --shadow-modal: 0 12px 36px rgba(16, 19, 21, 0.12), 0 24px 64px rgba(16, 19, 21, 0.08);
+
+  /* Borders & Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Motion Timing & Curves */
+  --ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-fast: 160ms var(--ease-primary);
+  --trans-base: 280ms var(--ease-primary);
+  --trans-slow: 450ms var(--ease-primary);
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter: 24px;
+  --header-height: 104px;
+  --header-condensed-height: 80px;
+}
+
+[data-theme="dark"] {
+  /* Theme 2: Midnight & Brass */
+  --bg: #0D1114;
+  --surface: #161C20;
+  --surface-raised: #1E252B;
+  --surface-subtle: #242D34;
+  --ink: #F2F4F3;
+  --ink-secondary: #D4DCD8;
+  --muted: #98A2A6;
+  --line: #242C31;
+  --line-strong: #333F46;
+  --accent: #2E9E86;        /* Vivid Sea Jade */
+  --accent-hover: #3BC2A5;
+  --accent-subtle: #122B26;
+  --accent-2: #C8A268;      /* Luminous Brass */
+  --accent-2-hover: #D8B782;
+  --accent-2-subtle: #2A241A;
+
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   2. Global Reset & Base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-condensed-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--trans-base), color var(--trans-base);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img, picture, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--trans-fast);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Tabular Numerals for Prices & Technical Specs */
+.price, .tabular-num, .spec-value, .stat-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Scale & Heading Rules
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  color: var(--ink-secondary);
+  max-width: 75ch;
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.text-brass {
+  color: var(--accent-2);
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout & Grid Container
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section {
+  padding-top: clamp(60px, 8vw, 100px);
+  padding-bottom: clamp(60px, 8vw, 100px);
+}
+
+.section-tight {
+  padding-top: clamp(40px, 5vw, 60px);
+  padding-bottom: clamp(40px, 5vw, 60px);
+}
+
+.section-header {
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.section-header.with-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+

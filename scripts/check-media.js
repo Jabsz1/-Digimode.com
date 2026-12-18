@@ -1,0 +1,3 @@
+'use strict';
+const {execFileSync}=require('node:child_process');
+try{const ff=process.env.FFMPEG_PATH||'ffmpeg',probe=process.env.FFPROBE_PATH||'ffprobe';console.log(execFileSync(ff,['-version'],{encoding:'utf8'}).split('\n')[0]);console.log(execFileSync(probe,['-version'],{encoding:'utf8'}).split('\n')[0]);const enc=execFileSync(ff,['-hide_banner','-encoders'],{encoding:'utf8'});if(!/\blibwebp\b/.test(enc))throw Error('libwebp encoder is missing');if(!/\blibx264\b/.test(enc))throw Error('libx264 encoder is missing (needed for video)');console.log('Media toolchain available. Run npm test to validate actual processing.');}catch(e){console.error('Media check failed:',e.code||e.message);process.exitCode=1;}

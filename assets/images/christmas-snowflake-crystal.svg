@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="ice" x1="18" x2="81" y1="18" y2="83" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".42" stop-color="#d9edf5"/><stop offset=".72" stop-color="#a9c9d8"/><stop offset="1" stop-color="#f5fbff"/></linearGradient>
+    <filter id="shadow" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.2"/></filter>
+  </defs>
+  <g stroke="#425968" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" filter="url(#shadow)" transform="translate(1 2)">
+    <path d="M50 10v80M15.36 30l69.28 40M15.36 70l69.28-40"/>
+    <path d="m50 25-9-9m9 9 9-9M50 75l-9 9m9-9 9 9M32 40l-13-1m13 1-5-12m39 32 13 1m-13-1 5 12M32 60l-13 1m13-1-5 12m39-32 13-1m-13 1 5-12"/>
+  </g>
+  <g stroke="url(#ice)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 10v80M15.36 30l69.28 40M15.36 70l69.28-40"/>
+    <path d="m50 25-9-9m9 9 9-9M50 75l-9 9m9-9 9 9M32 40l-13-1m13 1-5-12m39 32 13 1m-13-1 5 12M32 60l-13 1m13-1-5 12m39-32 13-1m-13 1 5-12"/>
+  </g>
+  <circle cx="50" cy="50" r="5" fill="#fff" stroke="#d9edf5" stroke-width="2"/>
+</svg>

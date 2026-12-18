@@ -1,0 +1,97 @@
+/* Product details: 65% desktop width and 25% transparent frosted surface. */
+:root { --detail-glass: rgba(255, 255, 255, .75); --detail-glass-line: rgba(255, 255, 255, .8); }
+[data-theme="dark"] { --detail-glass: rgba(22, 28, 32, .75); --detail-glass-line: rgba(255, 255, 255, .16); }
+html.product-dialog-open { overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.product-img-trigger { display: block; border: 0; text-align: left; cursor: pointer; }
+.product-title-trigger { border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.product-title-trigger:hover { color: var(--accent); }
+.product-card-payment { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 2px; }
+.product-card-payment p { font-size: .76rem; color: var(--muted); }
+.product-card-payment strong { color: var(--ink-secondary); font-weight: 600; }
+.product-card .payment-marks { gap: 5px; }
+.product-card .payment-mark { width: 49px; height: 29px; padding: 5px 8px; }
+.product-card .payment-mark-koko { width: 61px; padding: 3px 5px; }
+.product-card .payment-mark img { max-height: 20px; }
+.payment-marks { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.payment-mark { width: 65px; height: 38px; padding: 8px 10px; background: #fff; border: 1px solid #e0e5e2; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.payment-mark img { width: 100%; height: 100%; object-fit: contain; }
+.payment-mark-koko { width: 76px; padding: 3px 6px; }
+.product-detail-dialog { position: fixed; inset: 0; margin: auto; width: 65vw; max-width: 1320px; max-height: 88vh; max-height: 88dvh; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--detail-glass-line); border-radius: 22px; background: var(--detail-glass); color: var(--ink); box-shadow: 0 32px 100px #0004, inset 0 1px 0 #ffffff66; backdrop-filter: blur(25px) saturate(135%); -webkit-backdrop-filter: blur(25px) saturate(135%); scrollbar-width: thin; }
+.product-detail-dialog[open] { animation: product-detail-enter 220ms ease-out; }
+.product-detail-dialog::backdrop { background: rgba(8, 20, 18, .4); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.product-detail-topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 22px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; background: var(--detail-glass); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); }
+.detail-eyebrow { font-size: .65rem; font-weight: 600; letter-spacing: .15em; color: var(--muted); }
+.detail-eyebrow span { margin: 0 10px; opacity: .5; }
+.product-detail-close { border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; transition: transform 160ms, background 160ms; }
+.product-detail-close:hover { transform: rotate(90deg); background: var(--surface-subtle); }
+.product-detail-dialog :focus-visible, [data-product-details]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.product-detail-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.product-detail-visual { position: relative; margin: 0; padding: 30px 22px; background: linear-gradient(150deg, #e4eee967, #d8e8dd25); border-right: 1px solid var(--line); min-width: 0; }
+.detail-brand { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 20px; padding: 5px 13px; font-size: .75rem; font-weight: 600; background: var(--detail-glass); }
+.product-detail-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; margin-top: 55px; border-radius: 12px; }
+.detail-visual-caption { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line-strong); display: grid; gap: 10px; }
+.detail-visual-caption > span:first-child { color: var(--accent); font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; }
+.detail-visual-caption > span:last-child { font-family: var(--font-heading); font-size: clamp(1.15rem, 1.65vw, 1.6rem); line-height: 1.35; color: var(--ink-secondary); }
+.product-detail-content { padding: 28px; min-width: 0; }
+.detail-category { color: var(--accent); text-transform: uppercase; font-size: .65rem; font-weight: 600; letter-spacing: .12em; margin-bottom: 8px; }
+.product-detail-content h2 { font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -.04em; margin-bottom: 16px; }
+.detail-description { color: var(--ink-secondary); font-size: .87rem; line-height: 1.8; }
+.detail-features { margin-top: 22px; }
+.product-detail-content h3 { font-size: .77rem; font-weight: 600; letter-spacing: .01em; }
+.detail-features-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 11px; }
+.detail-features ul { list-style: none; display: grid; gap: 9px; flex: 1 1 220px; min-width: 0; }
+.detail-features li { display: flex; gap: 9px; align-items: flex-start; font-size: .78rem; line-height: 1.5; color: var(--ink-secondary); }
+.detail-features svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.detail-feature-enquiry { flex: 0 1 168px; min-height: 44px; padding: 13px 16px; justify-content: space-between; white-space: normal; text-align: left; font-size: .8rem; line-height: 1.4; }
+.detail-feature-enquiry > span:last-child { flex-shrink: 0; }
+.detail-price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-strong); margin-top: 24px; padding-top: 18px; }
+.detail-price { font-family: var(--font-heading); font-size: clamp(1.4rem, 2vw, 2rem); line-height: 1.3; font-weight: 700; letter-spacing: -.04em; color: var(--accent); }
+.detail-currency { font-size: .65rem; color: var(--muted); padding-bottom: 4px; }
+.detail-payments { margin-top: 20px; }
+.detail-payment-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.koko-plan { margin-top: 14px; padding: 17px; border-radius: 12px; border: 1px solid #b6bde366; background: #f8eef5b3; color: #23305b; }
+.koko-plan-heading { display: flex; align-items: center; gap: 13px; }
+.koko-logo { display: flex; align-items: center; justify-content: center; width: 84px; padding: 3px; border-radius: 6px; background: #fff; flex-shrink: 0; }
+.koko-logo img { width: 100%; height: auto; }
+.koko-plan h4 { font-size: .8rem; line-height: 1.5; font-weight: 600; }
+.koko-plan-heading p { font-size: .69rem; line-height: 1.55; color: #515978; }
+.koko-instalments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; margin-top: 18px; }
+.koko-instalments li { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.instalment-step { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; border: 1px solid #a8afd0; font-size: .6rem; font-weight: 600; margin-bottom: 3px; }
+.koko-instalments li:first-child .instalment-step { background: #0d1fa8; border-color: #0d1fa8; color: #fff; }
+.instalment-label { font-size: .66rem; color: #515978; }
+.koko-instalments strong { font-size: .73rem; font-weight: 600; white-space: nowrap; letter-spacing: -.025em; }
+.koko-terms { font-size: .63rem; line-height: 1.65; color: #515978; margin-top: 15px; }
+.koko-terms a { text-decoration: underline; text-underline-offset: 2px; }
+.detail-actions { display: grid; gap: 12px; margin-top: 20px; }
+.detail-koko-enquiry { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font-size: .8rem; font-weight: 600; padding: 4px 0; }
+.detail-koko-enquiry:hover { text-decoration: underline; text-underline-offset: 4px; }
+.detail-enquiry-note { font-size: .67rem; color: var(--muted); line-height: 1.6; margin-top: 13px; }
+[data-theme="dark"] .koko-plan { background: #242c4abd; color: #eef0fc; border-color: #555d85; }
+[data-theme="dark"] .koko-plan-heading p, [data-theme="dark"] .instalment-label, [data-theme="dark"] .koko-terms { color: #ccd0e5; }
+[data-theme="dark"] .koko-instalments li:first-child .instalment-step { background: #ffbbdf; border-color: #ffbbdf; color: #162151; }
+@keyframes product-detail-enter { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .product-detail-dialog, .product-detail-topbar { background: var(--surface); } }
+@media (max-width: 1199px) { .product-detail-dialog { width: 88vw; } }
+@media (max-width: 700px) {
+  .product-detail-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .product-detail-topbar { padding: 10px 16px; }
+  .detail-eyebrow { font-size: .6rem; letter-spacing: .1em; }
+  .product-detail-layout { grid-template-columns: 1fr; }
+  .product-detail-visual { padding: 18px 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .detail-brand { position: absolute; top: 20px; left: 20px; z-index: 1; }
+  .product-detail-image { margin: 0 auto; max-height: 250px; width: 100%; object-fit: contain; }
+  .detail-visual-caption { display: none; }
+  .product-detail-content { padding: 24px 20px; }
+  .product-detail-content h2 { font-size: 1.6rem; }
+  .detail-feature-enquiry { flex-basis: 100%; }
+  .detail-price { font-size: 1.8rem; }
+}
+@media (max-width: 370px) {
+  .koko-plan { padding: 12px; }
+  .koko-instalments { gap: 5px; }
+  .koko-instalments strong { font-size: .65rem; }
+  .detail-currency { display: none; }
+}
+.digi-gallery{min-width:0;width:100%}.digi-gallery-stage{width:100%;aspect-ratio:4/3;background:#f5f5f3;border-radius:12px;overflow:hidden;display:grid;place-items:center}.digi-gallery-stage img,.digi-gallery-stage video{width:100%;height:100%;object-fit:contain;max-height:560px}.digi-gallery-stage img.fit-cover{object-fit:cover}.digi-gallery-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.digi-gallery-nav button{flex:0 0 82px;padding:4px;border:1px solid #999;border-radius:8px;background:#fff;color:#222;cursor:pointer}.digi-gallery-nav button[aria-pressed=true]{outline:2px solid #207a58;outline-offset:-2px}.digi-gallery-nav img{width:72px;height:54px;object-fit:contain;display:block}.digi-gallery-nav span{font-size:11px}.gallery-main-image{width:100%;max-height:520px;object-fit:contain}.digi-gallery-nav[hidden]{display:none}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 100" fill="none">
+  <defs>
+    <linearGradient id="velvet" x1="26" x2="110" y1="24" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#f16869"/><stop offset=".34" stop-color="#bf2934"/><stop offset=".72" stop-color="#8d1926"/><stop offset="1" stop-color="#57101b"/></linearGradient>
+    <linearGradient id="fur" x1="31" x2="117" y1="66" y2="87" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".42" stop-color="#e6edf0"/><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#bacbd2"/></linearGradient>
+    <radialGradient id="pom" cx="0" cy="0" r="1" gradientTransform="matrix(11 3 -3 11 112 22)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#c8d4d9"/></radialGradient>
+    <filter id="shadow" x="9" y="12" width="128" height="83" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <ellipse cx="70" cy="83" rx="53" ry="9" fill="#000" fill-opacity=".24" filter="url(#shadow)"/>
+  <path d="M22 73c5-18 18-38 43-49 12-5 24-5 35-2-7 13-9 25-7 37 1 6 4 11 9 15z" fill="url(#velvet)" stroke="#f89a8e" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M31 65c15-19 34-31 57-39" stroke="#ffb2a4" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 55c13-13 25-19 37-24" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 72c14-4 33-4 52-1 16 2 28 5 39 6l2 10c-17-3-31-7-48-8-17-2-31-1-44 3z" fill="url(#fur)" stroke="#fff" stroke-width="2"/>
+  <path d="M26 77c25-7 51-2 78 5" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="112" cy="21" r="14" fill="url(#pom)" stroke="#fff" stroke-width="2"/>
+  <path d="M108 15c3-3 7-2 9 1" stroke="#fff" stroke-opacity=".9" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 70c3-4 6-5 9-5m53 12 4 3m8-1 4 3" stroke="#d9e2e5" stroke-width="2" stroke-linecap="round"/>
+</svg>

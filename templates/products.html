@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catalogue &amp; Directory | Digi Mode Sri Lanka</title>
+<meta content="Explore Digi Mode's complete home appliance directory. showroom models across seven departments including 4K Smart TVs, built-in hobs, cooker hoods, electric ovens, mixer grinders, fans, and luxury waterfall sinks." name="description"/>
+<meta content="appliance directory Sri Lanka, Samsung TV price Sri Lanka, LG Smart TV Colombo, National oven, Euromax hobs, Milano sinks" name="keywords"/>
+<link href="https://digimodeonline.com/products.html" rel="canonical"/>
+<!-- Open Graph / Social -->
+<meta content="website" property="og:type"/>
+<meta content="https://digimodeonline.com/products.html" property="og:url"/>
+<meta content="Appliances Catalogue &amp; Directory | Digi Mode Sri Lanka" property="og:title"/>
+<meta content="Explore premium showroom models across seven departments. Direct WhatsApp product enquiries with verified Sri Lankan warranty." property="og:description"/>
+<meta content="assets/products/tv-audio-samsung-55-qled.webp" property="og:image"/>
+<!-- Favicon -->
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- Typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<!-- Stylesheets -->
+<link href="css/site.css" rel="stylesheet"/>
+<link href="css/product-details.css" rel="stylesheet"/>
+<link href="/catalogue.js" rel="preload" as="script"/>
+<!-- Inline Theme Flash Prevention -->
+<script src="/js/theme-init.js"></script>
+<!-- Product Catalogue JSON-LD -->
+
+</head>
+<body>
+<!-- Top Announcement Bar -->
+<aside aria-label="Showroom notification" class="top-bar">
+<div class="container top-bar-inner">
+<div class="top-bar-notice">
+<span>Showroom: 438/3 Samagi Mw, Wattala 11300</span>
+</div>
+<div class="top-bar-links">
+<span>Island-Wide Delivery</span>
+<span>WhatsApp: Direct Order Consultations</span>
+</div>
+</div>
+</aside>
+<!-- Main Site Header -->
+@@HEADER@@
+<!-- Scroll Progress Indicator -->
+<div aria-hidden="true" class="scroll-progress-container">
+<div class="scroll-progress-bar" id="catalogueProgressBar"></div>
+</div>
+<!-- Mobile Fullscreen Overlay -->
+@@MOBILE@@
+<main id="productsCatalogueApp">
+<div class="container">
+<!-- Catalogue Header & Live Search Bar -->
+<div class="products-directory-header">
+<h1>Appliance Directory &amp; Catalogue</h1>
+<p class="text-muted">Structured directory of showroom models. Filter live or select a department from the navigation rail.</p>
+<div class="directory-toolbar">
+<div class="search-box-wrapper">
+<svg class="search-icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+</svg>
+<input aria-label="Search appliances catalogue" autocomplete="off" class="search-input" id="catalogueSearchInput" placeholder="Search by model, brand (e.g. Samsung, Bosch), or feature..." type="search"/>
+<button aria-label="Clear search" class="search-clear-btn" id="searchClearBtn" type="button">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="results-count-text" id="resultsCountText">
+            Loading catalogue items...
+          </div>
+</div>
+</div>
+<!-- Two-Column Editorial Directory Architecture -->
+<div class="directory-layout">
+<!-- Left Sticky Category Rail -->
+<aside aria-label="Catalogue Departments Navigation" class="directory-rail">
+<div class="rail-heading">Departments (6)</div>
+<ul class="rail-category-list" id="railCategoryList">
+<!-- Rendered by js/products-page.js -->
+<li style="padding: 16px 20px; font-size: 0.875rem; color: var(--muted);">Loading categories...</li>
+</ul>
+</aside>
+<!-- Right Content Column: Category Banners + Subcategory Product Listings -->
+<div class="directory-content" id="directoryContentArea">
+<!-- Fallback for JavaScript Disabled -->
+<noscript>
+<div class="category-banner">
+<h2>Complete Appliance Directory</h2>
+<p>JavaScript is currently disabled in your browser. Product filtering requires JavaScript. Browse individual product pages below:</p>
+</div>
+<div>@@PRODUCT_LINKS@@</div><div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+<a class="btn btn-secondary" href="#tv-audio">TV &amp; Audio</a>
+<a class="btn btn-secondary" href="#cooker-hoods-hobs">Cooker Hoods &amp; Hobs</a>
+<a class="btn btn-secondary" href="#ovens-air-fryers">Ovens &amp; Air Fryers</a>
+<a class="btn btn-secondary" href="#blenders-mixer-grinders">Blenders &amp; Grinders</a>
+<a class="btn btn-secondary" href="#heating-cooling">Heating &amp; Cooling</a>
+<a class="btn btn-secondary" href="#sinks-taps">Sinks &amp; Taps</a>
+</div>
+</noscript>
+</div>
+</div>
+</div>
+</main>
+<!-- Semantic Footer (Works with JS Disabled) -->
+@@FOOTER@@
+<!-- Floating WhatsApp Button -->
+<a aria-label="Chat with Digi Mode on WhatsApp" class="whatsapp-float" data-message="Hello Digi Mode, I'd like to enquire about a product." data-whatsapp="" href="#" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="30" viewbox="0 0 24 24" width="30">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path>
+</svg>
+</a>
+<!-- Scripts -->
+<script src="js/config.js"></script>
+<script src="/catalogue.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/gallery.js"></script><script src="js/product-details.js"></script><script src="js/product-card.js"></script>
+<script src="js/products-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/handler.js": {
+      "includeFiles": "{templates/**,seed.json,js/config.js,scripts/theme.js,scripts/cloud.js}"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/handler?route=/" },
+    { "source": "/:path*", "destination": "/api/handler?route=/:path*" }
+  ]
+}

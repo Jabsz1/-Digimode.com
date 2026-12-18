@@ -1,0 +1,16 @@
+{
+  "name": "digimode-studio",
+  "version": "7.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0 <25"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "start": "node app.js",
+    "demo": "node scripts/local.js --demo",
+    "demo:reset": "node scripts/local.js --reset-demo",
+    "check:media": "node scripts/check-media.js"
+  }
+}

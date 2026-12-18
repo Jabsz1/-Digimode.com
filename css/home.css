@@ -1,0 +1,579 @@
+/* --------------------------------------------------------------------------
+   7. Home Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-top: clamp(40px, 6vw, 70px);
+  padding-bottom: clamp(60px, 8vw, 100px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-title {
+  color: var(--ink);
+}
+
+.hero-subhead {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.hero-visual {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  height: clamp(380px, 38vw, 530px);
+}
+
+.hero-slides-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface);
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms var(--ease-primary), transform 700ms var(--ease-primary);
+  transform: scale(1.03);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.hero-slide-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  /* Safe area: keeps the product clear of the top pill and the bottom info card / controls */
+  padding: 56px 28px 104px;
+  text-decoration: none;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Top-Right Tag: Best Seller Indicator Pill */
+.hero-pill-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(16, 19, 21, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.hero-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #2E9E86;
+  box-shadow: 0 0 8px #2E9E86;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+/* Bottom Left Floating Product Card Info */
+.hero-visual-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+  color: inherit;
+  max-width: 360px;
+  transition: transform var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-visual-badge:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-modal);
+}
+
+.hero-badge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-badge-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-badge-price {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hero-badge-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--trans-fast);
+}
+
+.hero-visual-badge:hover .hero-badge-title {
+  color: var(--accent);
+}
+
+.hero-badge-sub {
+  font-size: 0.6875rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hero-badge-sub svg {
+  transition: transform var(--trans-fast);
+}
+
+.hero-visual-badge:hover .hero-badge-sub svg {
+  transform: translateX(3px);
+  color: var(--accent);
+}
+
+/* Bottom-Right Carousel Controls */
+.hero-carousel-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(16, 19, 21, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 6px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.hero-nav-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--trans-fast), transform var(--trans-fast), color var(--trans-fast);
+}
+
+.hero-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  transform: scale(1.1);
+}
+
+.hero-nav-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.hero-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.38);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color var(--trans-fast), width var(--trans-fast), border-radius var(--trans-fast);
+}
+
+.hero-dot:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-dot.is-active {
+  width: 22px;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.hero-dot:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .hero-slide-link {
+    padding: 46px 16px 150px;
+  }
+
+  .hero-visual-badge {
+    bottom: 64px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+    padding: 10px 14px;
+  }
+
+  .hero-carousel-controls {
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .hero-pill-badge {
+    top: 14px;
+    right: 14px;
+    padding: 4px 10px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Home: Category Navigation Strip
+   -------------------------------------------------------------------------- */
+.category-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cat-strip-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  min-height: 184px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--trans-base), box-shadow var(--trans-base), border-color var(--trans-base);
+}
+
+.cat-strip-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(16, 19, 21, 0.08);
+}
+
+.cat-strip-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.22;
+  transition: transform 0.65s var(--ease-primary), opacity 0.4s ease, filter 0.4s ease;
+  z-index: 1;
+  filter: saturate(1.15) brightness(1.02);
+}
+
+.cat-strip-card:hover .cat-strip-bg {
+  transform: scale(1.06);
+  opacity: 0.36;
+  filter: saturate(1.25) brightness(1.05);
+}
+
+/* Specific background images fallback in CSS */
+.cat-strip-card[data-cat="tv-audio"] .cat-strip-bg { background-image: url('../assets/categories/cat_tv_audio.webp'); }
+.cat-strip-card[data-cat="cooker-hoods-hobs"] .cat-strip-bg { background-image: url('../assets/categories/cat_cooker_hoods_hobs.webp'); }
+.cat-strip-card[data-cat="ovens-air-fryers"] .cat-strip-bg { background-image: url('../assets/categories/cat_ovens_air_fryers.webp'); }
+.cat-strip-card[data-cat="blenders-mixer-grinders"] .cat-strip-bg { background-image: url('../assets/categories/cat_blenders_mixer_grinders.webp'); }
+.cat-strip-card[data-cat="heating-cooling"] .cat-strip-bg { background-image: url('../assets/categories/cat_heating_cooling.webp'); }
+.cat-strip-card[data-cat="sinks-taps"] .cat-strip-bg { background-image: url('../assets/categories/cat_sinks_taps.webp'); }
+
+.cat-strip-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.75) 55%,
+    rgba(255, 255, 255, 0.94) 100%
+  );
+  z-index: 2;
+  transition: background var(--trans-base);
+}
+
+.cat-strip-card:hover .cat-strip-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.65) 55%,
+    rgba(255, 255, 255, 0.90) 100%
+  );
+}
+
+.cat-strip-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 24px;
+  height: 100%;
+  min-height: 184px;
+  box-sizing: border-box;
+}
+
+.cat-strip-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cat-strip-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.cat-strip-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.cat-strip-subs {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.cat-strip-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap var(--trans-fast), color var(--trans-fast);
+  margin-top: auto;
+}
+
+.cat-strip-action svg {
+  transition: transform var(--trans-fast);
+}
+
+.cat-strip-card:hover .cat-strip-action {
+  color: var(--accent-hover);
+  gap: 10px;
+}
+
+.cat-strip-card:hover .cat-strip-action svg {
+  transform: translateX(3px);
+}
+
+/* Dark Theme Overrides for Category Strip */
+[data-theme="dark"] .cat-strip-card {
+  border-color: var(--line);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .cat-strip-card:hover {
+  border-color: var(--accent-2);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .cat-strip-bg {
+  opacity: 0.22;
+}
+
+[data-theme="dark"] .cat-strip-card:hover .cat-strip-bg {
+  opacity: 0.38;
+}
+
+[data-theme="dark"] .cat-strip-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 28, 32, 0.55) 0%,
+    rgba(22, 28, 32, 0.80) 55%,
+    rgba(22, 28, 32, 0.95) 100%
+  );
+}
+
+[data-theme="dark"] .cat-strip-card:hover .cat-strip-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 28, 32, 0.40) 0%,
+    rgba(22, 28, 32, 0.70) 55%,
+    rgba(22, 28, 32, 0.92) 100%
+  );
+}
+
+[data-theme="dark"] .cat-strip-name {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .cat-strip-count {
+  color: var(--ink-secondary);
+  background-color: var(--surface-raised);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .cat-strip-subs {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .cat-strip-action {
+  color: var(--accent-2);
+}
+
+[data-theme="dark"] .cat-strip-card:hover .cat-strip-action {
+  color: #F5DA95;
+}
+
+/* --------------------------------------------------------------------------
+   9. Home: Why Digi Mode (Value Pillars)
+   -------------------------------------------------------------------------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.pillar-item {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 32px 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pillar-index {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--accent-2);
+  letter-spacing: 0.05em;
+}
+
+.pillar-heading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pillar-desc {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+#shopUpdates[hidden]{display:none!important}.updates-eyebrow{font-size:.75rem;letter-spacing:.14em;font-weight:700}.shop-update-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}.shop-update-card{border:1px solid #8884;border-radius:16px;overflow:hidden}.shop-update-card img{width:100%;aspect-ratio:16/10;object-fit:cover}.shop-update-card>div{padding:20px}.shop-update-card small{font-weight:700;color:inherit}.shop-update-card h3{margin:8px 0}.shop-update-card p{white-space:pre-wrap;overflow-wrap:anywhere}

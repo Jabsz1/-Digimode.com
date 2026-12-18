@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="30" x2="410" y1="8" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#53614d"/><stop offset=".55" stop-color="#253b31"/><stop offset="1" stop-color="#111f1b"/>
+    </linearGradient>
+    <linearGradient id="needle" x1=".2" x2=".8" y1="0" y2="1">
+      <stop stop-color="#78866b"/><stop offset=".48" stop-color="#344f3e"/><stop offset="1" stop-color="#172a23"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g stroke="url(#wood)" stroke-linecap="round">
+    <path d="M14 8C113 53 239 116 427 224" stroke-width="9"/>
+    <path d="M83 42 58 4m45 54 4-46m18 69 36-48m-4 70 58-25m-25 45 65-5m-8 36 69 10m-24 16 59 34" stroke-width="4"/>
+    <path d="m73 37-22 8m40 4-12-25m40 44-19 9m40-1 9-28m9 52-26 8m53-2 28-31m-12 51-35-1m72 11 38-23m-23 43-34-12m81 22 39-7m-26 25-31-20m83 48 31-2" stroke-width="2.5"/>
+  </g>
+  <g stroke="url(#needle)" stroke-width="2.2" stroke-linecap="round">
+    <path d="m60 7 8 41M72 13l-7 31M105 52l-18 36m28-33-31 22m69-48-1 45m10-40-12 37m16 38 35-40m-26 44 43-31m-48 22 38-1m16 12 48-28m-42 39 51-18m-49 11 41 4m-17 26 51-18m-49 28 52-6m-51-6 39 16m-6 10 47-2m-43 13 46 5m-44-18 33 21m-3 16 45 2m-42 9 43 9m-42-22 30 27"/>
+    <path d="m54 46-29-13m43 17L45 28m45 47L54 67m65-5-31-20m62 46-42-8m65 38-36-21m85 41-43-18m97 39-47-10m102 38-48-4"/>
+  </g>
+  <g stroke="#dbe5e8" stroke-linecap="round" opacity=".82">
+    <path d="M18 10c62 27 111 59 178 95" stroke-width="3.5"/>
+    <path d="m57 28 11 6m31 15 12 8m34 18 12 8m31 18 12 8m28 14 13 8m27 13 14 8m26 13 13 8m25 13 15 9" stroke-width="4"/>
+    <path d="m48 38 10 3m66 35 9 5m75 40 10 5m75 40 12 6m62 34 11 7" stroke-width="2"/>
+  </g>
+  <g fill="#e7c780" opacity=".75">
+    <circle cx="98" cy="54" r="2.1"/><circle cx="169" cy="92" r="2.2"/><circle cx="242" cy="132" r="2"/><circle cx="318" cy="176" r="2.2"/>
+  </g>
+  <g fill="#f0cc7a" opacity=".2" filter="url(#soft)">
+    <circle cx="98" cy="54" r="7"/><circle cx="169" cy="92" r="7"/><circle cx="242" cy="132" r="7"/><circle cx="318" cy="176" r="7"/>
+  </g>
+</svg>
