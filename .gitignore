@@ -1,0 +1,10 @@
+data/
+.env
+node_modules/
+
+public/
+.env*
+!.env.example
+.vercel/
+
+.demo-data/
